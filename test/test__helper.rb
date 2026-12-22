@@ -5,14 +5,9 @@ $stdout.sync = true
 
 require 'simplecov'
 require 'simplecov-cobertura'
-unless SimpleCov.running
+unless Coverage.running?
   SimpleCov.command_name('test')
-  SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter.new(
-    [
-      SimpleCov::Formatter::HTMLFormatter,
-      SimpleCov::Formatter::CoberturaFormatter
-    ]
-  )
+  SimpleCov.formats(:html, SimpleCov::Formatter::CoberturaFormatter)
   SimpleCov.minimum_coverage(90)
   SimpleCov.minimum_coverage_by_file(50)
   SimpleCov.start do
