@@ -7,11 +7,9 @@
   <xsl:output method="text" omit-xml-declaration="yes"/>
   <xsl:template match="/"><xsl:text disable-output-escaping="yes">{</xsl:text><xsl:apply-templates select="puzzles"/>
     "puzzles": [
-    <xsl:apply-templates select="puzzles/puzzle"/>
-    <xsl:text disable-output-escaping="yes">
+    <xsl:apply-templates select="puzzles/puzzle"/><xsl:text disable-output-escaping="yes">
   ]
-}</xsl:text>
-  </xsl:template>
+}</xsl:text></xsl:template>
   <xsl:template match="puzzles">
     <xsl:text>
     "version": "</xsl:text>
