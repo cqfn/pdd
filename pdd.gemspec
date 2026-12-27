@@ -27,7 +27,6 @@ Gem::Specification.new do |s|
   s.add_dependency('backtrace', '~>0.1')
   s.add_dependency('nokogiri', '~>1.10')
   s.add_dependency('rainbow', '~>3.0')
-  s.add_dependency('ruby-filemagic', '~>0.7')
   s.add_dependency('slop', '~>4.6')
   s.metadata['rubygems_mfa_required'] = 'true'
 end

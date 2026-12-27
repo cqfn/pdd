@@ -32,6 +32,14 @@ class TestSources < Minitest::Test
     end
   end
 
+  def test_ignores_file_with_null_byte
+    in_temp([]) do |dir|
+      File.binwrite(File.join(dir, 'binary.txt'), "text\x00more")
+      File.write(File.join(dir, 'plain.txt'), 'text')
+      assert_equal(1, PDD::Sources.new(dir).fetch.size)
+    end
+  end
+
   def test_detects_all_text_files
     in_temp([]) do |dir|
       exts = %w[(xsl java rb cpp apt js xml c go h txt)]
