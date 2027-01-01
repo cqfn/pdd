@@ -412,4 +412,53 @@ class TestSource < Minitest::Test
       end
     end
   end
+
+  def test_find_github_user_avoids_ambiguous_fullname_match
+    Dir.mktmpdir('test') do |dir|
+      file = File.join(dir, 'a.txt')
+      File.write(file, 'test')
+      source = PDD::Source.new(file, 'hey')
+      fake =
+        proc do |query|
+          if query.include?('in:email')
+            { 'total_count' => 0, 'items' => [] }
+          else
+            { 'total_count' => 27, 'items' => [{ 'login' => 'someone-else' }] }
+          end
+        end
+      source.stub(:get_json, fake) do
+        assert_nil(
+          source.__send__(
+            :find_github_user,
+            email: 'me@example.com', author: 'Andrey Semenov'
+          )
+        )
+      end
+    end
+  end
+
+  def test_find_github_user_accepts_unique_fullname_match
+    Dir.mktmpdir('test') do |dir|
+      file = File.join(dir, 'a.txt')
+      File.write(file, 'test')
+      source = PDD::Source.new(file, 'hey')
+      fake =
+        proc do |query|
+          if query.include?('in:email')
+            { 'total_count' => 0, 'items' => [] }
+          else
+            { 'total_count' => 1, 'items' => [{ 'login' => 'the-author' }] }
+          end
+        end
+      source.stub(:get_json, fake) do
+        assert_equal(
+          { 'login' => 'the-author' },
+          source.__send__(
+            :find_github_user,
+            email: 'me@example.com', author: 'Andrey Semenov'
+          )
+        )
+      end
+    end
+  end
 end

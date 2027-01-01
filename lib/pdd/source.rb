@@ -218,6 +218,7 @@ against the rules explained here: https://github.com/cqfn/pdd#how-to-format"
         return if author.nil?
         query = base + "&q=#{author}+in:fullname"
         json = get_json(query)
+        return if json['total_count'] != 1
       end
       json['items'].first
     end
