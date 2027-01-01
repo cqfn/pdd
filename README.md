@@ -22,8 +22,7 @@ where this command line tool works for you.
 
 Read [_PDD in Action_][in-action] and watch this [webinar].
 
-First, make sure Ruby 2.6+
-  and [`libmagic`](#how-to-install-libmagic) are installed.
+First, make sure Ruby 2.6+ is installed.
 Then, install our gem:
 
 ```bash
@@ -263,24 +262,6 @@ The most interesting parts of each puzzle are:
   won't change its ID.
 
 - `lines` is where the puzzle is found, inside the file.
-
-## How to install libmagic
-
-For Debian/Ubuntu:
-
-```bash
-apt install libmagic-dev
-```
-
-For macOS:
-
-```bash
-brew install libmagic
-```
-
-Unfortunately, there is no easy way to install on Windows, try to use
-[WSL](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) or
-[Docker](https://www.docker.com/).
 
 ## How to contribute
 

@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT
 
 require 'English'
-require 'filemagic'
 require 'rainbow'
 require_relative '../../utils/glob'
 require_relative 'source'
@@ -73,10 +72,8 @@ module PDD
     end
 
     def textual?(file)
-      fm = FileMagic.new(FileMagic::MAGIC_MIME)
-      fm.file(file) =~ %r{^(text/|application/javascript)}
-    ensure
-      fm.close
+      chunk = File.binread(file, 8192)
+      chunk.nil? || !chunk.include?("\x00")
     end
   end
 end
