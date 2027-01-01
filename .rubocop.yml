@@ -79,7 +79,7 @@ Style/TopLevelMethodDefinition:
     - '**/test_*.rb'
 Performance/ChainArrayAllocation:
   Enabled: false
-Elegant/IndentationLadder:
+Elegant/MonotonicIndents:
   Exclude:
     - 'lib/pdd/source.rb'
     - 'test/test_source.rb'
